@@ -9,14 +9,14 @@ from decimal import Decimal
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
-# Bedrock client
+# Bedrock client - MUST use us-east-1 for Nova Lite cross-region inference
 bedrock_runtime = boto3.client(
     service_name='bedrock-runtime',
-    region_name=os.getenv('AWS_REGION', 'us-east-1')
+    region_name='us-east-1'  # Hardcoded - Nova Lite requires US region
 )
 
-# DynamoDB client
-dynamodb = boto3.resource('dynamodb', region_name=os.getenv('AWS_REGION', 'us-east-1'))
+# DynamoDB client - use Lambda's region (ap-south-1 for Mumbai)
+dynamodb = boto3.resource('dynamodb', region_name=os.getenv('AWS_REGION', 'ap-south-1'))
 
 # Create table if it doesn't exist (for development)
 def init_dynamodb():
