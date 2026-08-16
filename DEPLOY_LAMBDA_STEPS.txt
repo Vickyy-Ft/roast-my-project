@@ -1,0 +1,113 @@
+AWS LAMBDA DEPLOYMENT STEPS
+============================
+
+STEP 1: Create Lambda Function in AWS Console
+----------------------------------------------
+1. Function name: roast-my-project-api
+2. Runtime: Python 3.11
+3. Architecture: x86_64
+4. Click "Create function"
+
+STEP 2: Package Your Code
+--------------------------
+Run this in your terminal from the backend folder:
+
+cd "d:\AWS Project\Top 50 suit\backend"
+package_lambda.bat
+
+This will create roast-my-project-lambda.zip
+
+STEP 3: Upload Code to Lambda
+------------------------------
+1. In Lambda console, go to "Code" tab
+2. Click "Upload from" → ".zip file"
+3. Upload roast-my-project-lambda.zip
+4. Click "Save"
+
+STEP 4: Configure Lambda Handler
+---------------------------------
+1. In Lambda console, go to "Code" tab
+2. Scroll down to "Runtime settings"
+3. Click "Edit"
+4. Change Handler to: lambda_function.handler
+5. Click "Save"
+
+STEP 5: Create Function URL (HTTP endpoint)
+--------------------------------------------
+1. Go to "Configuration" tab
+2. Click "Function URL" in left menu
+3. Click "Create function URL"
+4. Auth type: NONE
+5. Check "Configure cross-origin resource sharing (CORS)"
+   - Allow origins: *
+   - Allow methods: GET, POST, DELETE, OPTIONS
+   - Allow headers: content-type
+6. Click "Save"
+7. COPY THE FUNCTION URL - you'll need it for frontend
+
+STEP 6: Add IAM Permissions
+----------------------------
+1. Go to "Configuration" tab
+2. Click "Permissions" in left menu
+3. Click the role name (opens IAM)
+4. Click "Add permissions" → "Attach policies"
+5. Add these policies:
+   - AmazonDynamoDBFullAccess
+   - AmazonBedrockFullAccess
+6. Click "Add permissions"
+
+STEP 7: Increase Timeout and Memory
+------------------------------------
+1. Go to "Configuration" tab
+2. Click "General configuration"
+3. Click "Edit"
+4. Timeout: 30 seconds
+5. Memory: 512 MB
+6. Click "Save"
+
+STEP 8: Create DynamoDB Table
+------------------------------
+1. Go to DynamoDB console
+2. Click "Create table"
+3. Table name: RoastHistory
+4. Partition key: roast_id (String)
+5. Table settings: Default settings
+6. Click "Create table"
+
+STEP 9: Test Lambda
+--------------------
+1. In Lambda console, click "Test" tab
+2. Create new test event:
+   {
+     "rawPath": "/api/roast",
+     "requestContext": {
+       "http": {
+         "method": "POST"
+       }
+     },
+     "body": "{\"description\": \"A todo app\", \"style\": \"savage\"}"
+   }
+3. Click "Test"
+4. Check response
+
+STEP 10: Update Frontend
+-------------------------
+1. Open src/components/RoastMyProject.jsx
+2. Replace fetch("/api/roast") with your Function URL
+3. Do same for src/components/RoastBattle.jsx
+
+DONE! Your backend is on Lambda with a public HTTP endpoint.
+
+==============================================================
+ALTERNATIVE: Use AWS App Runner (EASIER - NO CODE CHANGES)
+==============================================================
+
+App Runner is simpler - it just runs your Flask app as-is:
+1. Push code to GitHub
+2. Create App Runner service
+3. Connect to GitHub repo
+4. It auto-deploys your Flask app
+5. No Lambda handler needed
+6. No packaging needed
+
+Want to use App Runner instead? Let me know.

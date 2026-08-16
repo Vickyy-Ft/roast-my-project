@@ -17,6 +17,10 @@ dist/
 build/
 *.egg-info/
 
+# Lambda package (deployment only, not source)
+backend/lambda_package/
+backend/roast-my-project-lambda.zip
+
 # IDE
 .vscode/
 .idea/

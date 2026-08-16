@@ -128,8 +128,9 @@ export default function RoastMyProject() {
     }, 2000);
 
     try {
-      // Call backend API instead of Anthropic directly
-      const res = await fetch("/api/roast", {
+      // Call Lambda Function URL from environment variable
+      const API_URL = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${API_URL}/api/roast`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

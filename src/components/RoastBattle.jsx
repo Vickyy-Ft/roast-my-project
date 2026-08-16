@@ -42,7 +42,8 @@ export default function RoastBattle() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/battle", {
+      const API_URL = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${API_URL}/api/battle`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ projectA, projectB, style }),
